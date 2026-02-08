@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day Abi 🍫</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #5a2d0c, #a0522d);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1 {
+  font-size: 2.3rem;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  background: #ffb703;
+  color: #4a2600;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  padding: 15px;
+}
+
+.popup {
+  background: white;
+  color: #4a2600;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: pop 0.4s ease;
+}
+
+.message {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+.close {
+  margin-top: 15px;
+  padding: 8px 18px;
+  background: #5a2d0c;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Chocolate rain */
+.choco {
+  position: absolute;
+  font-size: 30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-50px); }
+  to { transform: translateY(110vh); }
+}
+
+/* Kiss animation */
+.kiss {
+  position: absolute;
+  font-size: 30px;
+  animation: kissFloat 2.5s ease-out forwards;
+}
+
+@keyframes kissFloat {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-200px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Chocolate Day 🍫</h1>
+  <p>Tap the button for something sweet, Abi</p>
+  <button onclick="openPopup()">Open My Chocolate 💝</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <h2>Happy Chocolate Day, Abi ❤️</h2>
+
+    <div class="message">
+      Happy Chocolate Day Love,<br><br>
+
+      I wish I could send you one for real right now so you could take a bite..  
+      it would have made me really happy too...<br><br>
+
+      But I know it isn't possible right now so please accept this small interface..<br><br>
+
+      Even if things doesn't go right sometimes...  
+      I'll never forget...  
+      The base and the essence of you and this love..  
+      that is sweet just like chocolate...<br><br>
+
+      I love you, Abi ❤️
+    </div>
+
+    <div class="close" onclick="closePopup()">Close</div>
+  </div>
+</div>
+
+<script>
+function openPopup() {
+  document.getElementById("overlay").style.display = "flex";
+  chocolateRain();
+  kissBurst();
+}
+
+function closePopup() {
+  document.getElementById("overlay").style.display = "none";
+}
+
+function chocolateRain() {
+  for (let i = 0; i < 25; i++) {
+    const c = document.createElement("div");
+    c.className = "choco";
+    c.innerText = "🍫";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+
+function kissBurst() {
+  for (let i = 0; i < 10; i++) {
+    const k = document.createElement("div");
+    k.className = "kiss";
+    k.innerText = "💋";
+    k.style.left = 40 + Math.random() * 20 + "vw";
+    k.style.bottom = "40vh";
+    document.body.appendChild(k);
+    setTimeout(() => k.remove(), 2500);
+  }
+}
+</script>
+
+</body>
+</html>
